@@ -68,8 +68,8 @@ appId: com.crosscoderllp.sealmaker
 - tapOn: 'Search designs'
 - inputText: 'kakuin'
 - tapOn: { text: 'Done', optional: true }
-- scrollUntilVisible: { element: 'Japanese company square seal' }
-- tapOn: 'Japanese company square seal'
+- scrollUntilVisible: { element: 'Japanese company square seal 角印' }
+- tapOn: 'Japanese company square seal 角印'
 - extendedWaitUntil: { visible: '.* × .* in', timeout: 60000 }
 - assertNotVisible: 'The letters for this text could not be fetched.*'
 - takeScreenshot: 6-japanese
