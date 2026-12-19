@@ -1,0 +1,64 @@
+# The app with a network, by touch. Labels are whole-text patterns.
+appId: com.crosscoderllp.sealmaker
+---
+- launchApp
+- extendedWaitUntil: { visible: 'Company seal', timeout: 120000 }
+# Typed details fill the designs.
+- tapOn: 'Company or organisation'
+- inputText: 'Kaveri Mills LLP'
+- tapOn: { text: 'Done', optional: true }
+- tapOn: 'City or state'
+- inputText: 'Salem'
+- tapOn: { text: 'Done', optional: true }
+- takeScreenshot: 1-designs
+- scrollUntilVisible: { element: 'Company seal', centerElement: true }
+- tapOn: 'Company seal'
+- extendedWaitUntil: { visible: '.* in across', timeout: 30000 }
+- tapOn: 'Fresh stamp'
+- extendedWaitUntil: { visible: 'Stamp again', timeout: 30000 }
+- takeScreenshot: 2-editor
+# A PNG is saved, and the next one beside it.
+- tapOn: 'Download'
+- scrollUntilVisible: { element: 'Download PNG' }
+- tapOn: 'Download PNG'
+- extendedWaitUntil: { visible: 'Saved kaveri-mills-llp-company-seal.png in Files, On My iPhone, Seal Maker.*', timeout: 60000 }
+- takeScreenshot: 3-saved
+- tapOn: 'Download PNG'
+- extendedWaitUntil: { visible: 'Saved kaveri-mills-llp-company-seal-2.png in .*', timeout: 60000 }
+# The stamp maker's PDF.
+- scrollUntilVisible: { element: 'Send it to a stamp maker.*', direction: UP }
+- tapOn: 'Send it to a stamp maker.*'
+- scrollUntilVisible: { element: 'Download PDF' }
+- tapOn: 'Download PDF'
+- extendedWaitUntil: { visible: 'Saved .*pdf in Files.*', timeout: 60000 }
+# The share sheet opens with the file, and closing it is not a fault.
+- tapOn: 'Share'
+- extendedWaitUntil: { visible: 'Save to Files|Copy|Print', timeout: 60000 }
+- takeScreenshot: 4-share
+- tapOn: { text: 'Close|header.closeButton', optional: true }
+- swipe: { start: '50%,55%', end: '50%,98%', optional: true }
+- extendedWaitUntil: { visible: 'Download PDF', timeout: 20000 }
+- assertNotVisible: 'The file could not be made.*'
+- takeScreenshot: 5-after-share
+- scrollUntilVisible: { element: 'Close', direction: UP }
+- tapOn: 'Close'
+- tapOn: 'All designs'
+- extendedWaitUntil: { visible: 'Your seals', timeout: 20000 }
+# Japanese letters are fetched from the website.
+- scrollUntilVisible: { element: 'Search designs' }
+- tapOn: 'Search designs'
+- inputText: 'kakuin'
+- tapOn: { text: 'Done', optional: true }
+- scrollUntilVisible: { element: 'Japanese company square seal', centerElement: true }
+- tapOn: 'Japanese company square seal'
+- extendedWaitUntil: { visible: '.* × .* in', timeout: 60000 }
+- assertNotVisible: 'The letters for this text could not be fetched.*'
+- takeScreenshot: 6-japanese
+# The saved files are where the app says they are.
+- launchApp: { appId: com.apple.DocumentsApp }
+- tapOn: { text: 'Browse', optional: true }
+- tapOn: { text: 'On My iPhone', optional: true }
+- extendedWaitUntil: { visible: 'Seal Maker.*', timeout: 30000 }
+- tapOn: 'Seal Maker.*'
+- extendedWaitUntil: { visible: 'kaveri-mills-llp.*', timeout: 30000 }
+- takeScreenshot: 7-files

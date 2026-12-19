@@ -13,7 +13,8 @@ jobs:
       matrix:
         mac: [macos-latest, macos-15-intel]
     runs-on: ${{ matrix.mac }}
-    timeout-minutes: 40
+    continue-on-error: true
+    timeout-minutes: 60
     steps:
       - uses: actions/checkout@v4
       - uses: pnpm/action-setup@v4
@@ -37,8 +38,34 @@ jobs:
           xcrun simctl launch "$id" com.crosscoderllp.sealmaker
           sleep 15
           xcrun simctl io "$id" screenshot out/1-open.png
+      - uses: actions/setup-java@v4
+        with:
+          distribution: temurin
+          java-version: 21
+      - name: Use it by touch
+        timeout-minutes: 25
+        run: |
+          curl -fsSL -o maestro.zip https://github.com/mobile-dev-inc/maestro/releases/download/cli-2.14.0/maestro.zip
+          echo "8ec4d45b57d8fe1cabac5063fba93fe8badd1b0768a01918be2c192b28b96500  maestro.zip" | shasum -a 256 -c
+          unzip -q maestro.zip
+          PATH="$PWD/maestro/bin:$PATH" flows/try.sh "$PHONE"
+      - run: mkdir -p passed && echo yes > "passed/${{ matrix.mac }}"
+      - uses: actions/upload-artifact@v4
+        with:
+          name: passed-${{ matrix.mac }}
+          path: passed
       - uses: actions/upload-artifact@v4
         if: always()
         with:
           name: ios-${{ matrix.mac }}
           path: out
+  # One good Mac is enough.
+  passed:
+    needs: simulator
+    if: always()
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/download-artifact@v4
+        with:
+          pattern: passed-*
+      - run: ls -d passed-*

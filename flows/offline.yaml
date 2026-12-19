@@ -1,0 +1,26 @@
+# The app started again with the Mac's network blocked: the seals are kept, and so are the fetched letters.
+appId: com.crosscoderllp.sealmaker
+---
+- launchApp
+- extendedWaitUntil: { visible: 'Your seals', timeout: 120000 }
+- scrollUntilVisible: { element: 'Kaveri Mills LLP, company seal', centerElement: true }
+- takeScreenshot: 8-kept
+- tapOn: 'Kaveri Mills LLP, company seal'
+- extendedWaitUntil: { visible: 'Stamp again', timeout: 30000 }
+- tapOn: 'Download'
+- scrollUntilVisible: { element: 'Download P..' }
+- scrollUntilVisible: { element: 'Put it on a document.*', direction: UP }
+- tapOn: 'Put it on a document.*'
+- scrollUntilVisible: { element: 'Download PNG' }
+- tapOn: 'Download PNG'
+- extendedWaitUntil: { visible: 'Saved kaveri-mills-llp-company-seal-3.png in .*', timeout: 60000 }
+- takeScreenshot: 9-saved-offline
+- scrollUntilVisible: { element: 'Close', direction: UP }
+- tapOn: 'Close'
+- tapOn: 'All designs'
+- extendedWaitUntil: { visible: 'Your seals', timeout: 20000 }
+- scrollUntilVisible: { element: 'Japanese company square seal', centerElement: true }
+- tapOn: 'Japanese company square seal'
+- extendedWaitUntil: { visible: '.* × .* in', timeout: 30000 }
+- assertNotVisible: 'The letters for this text could not be fetched.*'
+- takeScreenshot: 10-japanese-offline
