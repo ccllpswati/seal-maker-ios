@@ -69,7 +69,8 @@ appId: com.crosscoderllp.sealmaker
 - takeScreenshot: 6-japanese
 # The saved files are where the app says they are.
 - launchApp: { appId: com.apple.DocumentsApp }
-- tapOn: { text: 'Browse', optional: true }
+- extendedWaitUntil: { visible: 'Browse', timeout: 60000 }
+- tapOn: 'Browse'
 - tapOn: { text: 'On My iPhone', optional: true }
 - extendedWaitUntil: { visible: 'Seal Maker.*', timeout: 30000 }
 - tapOn: 'Seal Maker.*'
