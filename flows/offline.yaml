@@ -3,7 +3,7 @@ appId: com.crosscoderllp.sealmaker
 ---
 - launchApp
 - extendedWaitUntil: { visible: 'Your seals', timeout: 120000 }
-- scrollUntilVisible: { element: 'Kaveri Mills LLP, company seal', centerElement: true }
+- scrollUntilVisible: { element: 'Kaveri Mills LLP, company seal' }
 - takeScreenshot: 8-kept
 - tapOn: 'Kaveri Mills LLP, company seal'
 - extendedWaitUntil: { visible: 'Stamp again', timeout: 30000 }
@@ -19,7 +19,7 @@ appId: com.crosscoderllp.sealmaker
 - tapOn: 'Close'
 - tapOn: 'All designs'
 - extendedWaitUntil: { visible: 'Your seals', timeout: 20000 }
-- scrollUntilVisible: { element: 'Japanese company square seal', centerElement: true }
+- scrollUntilVisible: { element: 'Japanese company square seal' }
 - tapOn: 'Japanese company square seal'
 - extendedWaitUntil: { visible: '.* × .* in', timeout: 30000 }
 - assertNotVisible: 'The letters for this text could not be fetched.*'
