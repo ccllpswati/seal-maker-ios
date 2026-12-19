@@ -11,6 +11,16 @@ trap finish EXIT
 
 online || { echo "No network to begin with"; exit 1; }
 flow online
+# With the keyboard gone the page is back in its place: its green edge is at the bottom of the screen, not a pale strip.
+sips -s format bmp "$(find out/online -name 1-designs.png | head -1)" --out out/designs.bmp >/dev/null
+python3 - out/designs.bmp <<'P'
+import struct, sys
+b = open(sys.argv[1], 'rb').read(); at, = struct.unpack('<I', b[10:14]); w, h, _, bits = struct.unpack('<iiHH', b[18:30]); row = (w * bits // 8 + 3) // 4 * 4
+y, x = 30, w // 20  # up from the bottom edge, left of the bar that iOS draws there
+blue, green, red = b[at + (y if h > 0 else -h - 1 - y) * row + x * bits // 8:][:3]; print('bottom edge', red, green, blue)
+assert abs(red - 0x17) < 24 and abs(green - 0x47) < 24 and abs(blue - 0x3b) < 24, 'The page is not in its place after the keyboard closed'
+P
+rm out/designs.bmp
 python3 - "$(docs)" <<'P'
 import pathlib, re, struct, sys
 d = pathlib.Path(sys.argv[1]); names = sorted(f.name for f in d.iterdir() if f.suffix in ('.png', '.pdf')); print(names)
