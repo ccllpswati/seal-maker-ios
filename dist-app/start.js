@@ -5,8 +5,14 @@
   var tries = 0, waiting = false
   try { tries = +sessionStorage.getItem(KEY) || 0 } catch (e) { /* no storage */ }
   addEventListener('load', function () { setTimeout(function () { if (!waiting) try { sessionStorage.removeItem(KEY) } catch (e) { /* no storage */ } }, 4000) })
+  // Text is drawn by WebAssembly. Without it (Lockdown Mode on an iPhone turns it off) nothing can be shown.
+  function cannotRun() {
+    app().innerHTML = '<p style="padding:24px;max-width:34em;font:18px/1.5 system-ui,sans-serif;color:#f2f7f2"></p>'
+    app().firstChild.textContent = 'Seal Maker cannot start here, because this browser does not let it use WebAssembly. On an iPhone or iPad in Lockdown Mode, allow this site in the page menu of Safari. Otherwise use a current version of Chrome, Firefox, Edge or Safari.'
+  }
   addEventListener('error', function (e) {
     var t = e.target
+    if (e.message && !waiting && app() && !app().childElementCount) return cannotRun()
     if (waiting || !t || t.tagName !== 'SCRIPT' || t.type !== 'module') return
     waiting = true
     var again = tries < 12
