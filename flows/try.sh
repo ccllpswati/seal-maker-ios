@@ -6,7 +6,12 @@ export MAESTRO_CLI_NO_ANALYTICS=1 MAESTRO_DISABLE_UPDATE_CHECK=1 MAESTRO_CLI_ANA
 flow() { maestro --udid "$phone" test --no-ansi --test-output-dir "out/$1" "flows/$1.yaml"; }
 online() { curl -s -o /dev/null -m 8 https://seals.crosscoderllp.com/; }
 docs() { echo "$(xcrun simctl get_app_container "$phone" $app data)/Documents"; }
-finish() { sudo pfctl -d 2>/dev/null || true; cp -R "$(docs)" out/Documents 2>/dev/null || true; }
+finish() {
+  sudo pfctl -d 2>/dev/null || true
+  # Seen once: the simulator's graphics hung, and the page was blank for 15 seconds through no fault of its own.
+  grep -rhoE --include=device-simulator.log 'GPUProcess with PID [0-9]+ became unresponsive' out | sed 's/^/Blank pictures may be the simulator, not the app: /' || true
+  cp -R "$(docs)" out/Documents 2>/dev/null || true
+}
 trap finish EXIT
 
 online || { echo "No network to begin with"; exit 1; }

@@ -24,7 +24,7 @@ appId: com.crosscoderllp.sealmaker
 - tapOn: 'Bottom'
 - waitForAnimationToEnd
 # The field being typed in is not behind the keyboard.
-- assertVisible: { text: 'Bottom', above: 'Done' }
+- assertVisible: { text: 'Bottom', below: 'Words', above: 'Done' }
 - takeScreenshot: 2-typing
 - tapOn: { text: 'Done', optional: true }
 - tapOn: 'Fresh stamp'
