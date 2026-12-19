@@ -1,0 +1,7 @@
+{
+  "appId": "com.crosscoderllp.sealmaker",
+  "appName": "Seal Maker",
+  "webDir": "dist-app",
+  "backgroundColor": "#17473b",
+  "plugins": { "SystemBars": { "style": "DARK" } }
+}

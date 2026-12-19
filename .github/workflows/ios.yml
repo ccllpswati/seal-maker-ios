@@ -1,0 +1,38 @@
+name: iOS build
+on:
+  push:
+    branches: [main]
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  simulator:
+    runs-on: macos-latest
+    timeout-minutes: 40
+    steps:
+      - uses: actions/checkout@v4
+      - uses: pnpm/action-setup@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 26
+      - run: pnpm install --frozen-lockfile && pnpm exec cap sync ios
+      - name: Compile
+        run: >
+          xcodebuild -project ios/App/App.xcodeproj -scheme App -configuration Debug
+          -destination 'generic/platform=iOS Simulator' -derivedDataPath build
+          CODE_SIGNING_ALLOWED=NO -quiet build
+      - name: Open it in a simulator
+        run: |
+          xcodebuild -version
+          id=$(xcrun simctl list devices available -j | python3 -c "import json,sys; print([d['udid'] for r,ds in sorted(json.load(sys.stdin)['devices'].items()) if 'iOS' in r for d in ds if d['name'].startswith('iPhone')][-1])")
+          echo "PHONE=$id" >> "$GITHUB_ENV"
+          xcrun simctl bootstatus "$id" -b
+          xcrun simctl install "$id" build/Build/Products/Debug-iphonesimulator/App.app
+          xcrun simctl launch "$id" com.crosscoderllp.sealmaker
+          sleep 15
+          mkdir -p out && xcrun simctl io "$id" screenshot out/1-open.png
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: ios
+          path: out
