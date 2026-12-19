@@ -21,6 +21,7 @@ jobs:
           xcodebuild -project ios/App/App.xcodeproj -scheme App -configuration Debug
           -destination 'generic/platform=iOS Simulator' -derivedDataPath build
           CODE_SIGNING_ALLOWED=NO -quiet build
+      - run: mkdir -p out && ditto -c -k --keepParent build/Build/Products/Debug-iphonesimulator/App.app out/App.app.zip
       - name: Open it in a simulator
         run: |
           xcodebuild -version
@@ -30,7 +31,7 @@ jobs:
           xcrun simctl install "$id" build/Build/Products/Debug-iphonesimulator/App.app
           xcrun simctl launch "$id" com.crosscoderllp.sealmaker
           sleep 15
-          mkdir -p out && xcrun simctl io "$id" screenshot out/1-open.png
+          xcrun simctl io "$id" screenshot out/1-open.png
       - uses: actions/upload-artifact@v4
         if: always()
         with:
