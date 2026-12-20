@@ -64,7 +64,9 @@ appId: com.crosscoderllp.sealmaker
 - takeScreenshot: 4-share
 - tapOn: { text: 'Close|header.closeButton', optional: true }
 - swipe: { start: '50%,55%', end: '50%,98%', optional: true }
-- extendedWaitUntil: { visible: 'Download PDF', timeout: 20000 }
+- extendedWaitUntil: { notVisible: 'Save to Files', timeout: 20000 }
+# On a small phone the button is below the edge of the window.
+- scrollUntilVisible: { element: 'Download PDF' }
 - assertNotVisible: 'The file could not be made.*'
 - takeScreenshot: 5-after-share
 - scrollUntilVisible: { element: 'Close', direction: UP }
@@ -80,6 +82,9 @@ appId: com.crosscoderllp.sealmaker
 - tapOn: 'Japanese company square seal 角印'
 - extendedWaitUntil: { visible: '.* × .* in', timeout: 60000 }
 - assertNotVisible: 'The letters for this text could not be fetched.*'
+# A design is kept once it is changed, not when it is only looked at.
+- tapOn: 'Fresh stamp'
+- extendedWaitUntil: { visible: 'Stamp again', timeout: 30000 }
 - takeScreenshot: 6-japanese
 # The saved files are where the app says they are.
 # Files itself sometimes opens on an empty page; then it is opened again.
