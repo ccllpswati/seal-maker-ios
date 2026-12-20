@@ -11,14 +11,21 @@ appId: com.crosscoderllp.sealmaker
 - tapOn: 'City or state'
 - inputText: 'Salem'
 - tapOn: { text: 'Done', optional: true }
+# The page moves while the keyboard goes, and a tap would land beside its mark.
+- extendedWaitUntil: { notVisible: 'Done', timeout: 30000 }
 - waitForAnimationToEnd
 - takeScreenshot: 1-designs
 # The search box stays below the clock while the keyboard is open.
-- tapOn: 'Search designs'
-- extendedWaitUntil: { visible: 'Done', timeout: 30000 }
+- retry:
+    maxRetries: 2
+    commands:
+      - scrollUntilVisible: { element: 'Search designs' }
+      - tapOn: 'Search designs'
+      - extendedWaitUntil: { visible: 'Done', timeout: 15000 }
 - waitForAnimationToEnd
 - takeScreenshot: 1-search
 - tapOn: { text: 'Done', optional: true }
+- extendedWaitUntil: { notVisible: 'Done', timeout: 30000 }
 - scrollUntilVisible: { element: 'Company seal' }
 - tapOn: 'Company seal'
 - extendedWaitUntil: { visible: '.* in across', timeout: 30000 }
@@ -33,6 +40,7 @@ appId: com.crosscoderllp.sealmaker
 - assertVisible: { text: 'Bottom', below: 'Words', above: 'Done' }
 - takeScreenshot: 2-typing
 - tapOn: { text: 'Done', optional: true }
+- extendedWaitUntil: { notVisible: 'Done', timeout: 30000 }
 - tapOn: 'Fresh stamp'
 - extendedWaitUntil: { visible: 'Stamp again', timeout: 30000 }
 - takeScreenshot: 2-editor
