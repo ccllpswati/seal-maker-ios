@@ -82,11 +82,15 @@ appId: com.crosscoderllp.sealmaker
 - assertNotVisible: 'The letters for this text could not be fetched.*'
 - takeScreenshot: 6-japanese
 # The saved files are where the app says they are.
-- launchApp: { appId: com.apple.DocumentsApp }
-- extendedWaitUntil: { visible: 'Browse', timeout: 60000 }
-- tapOn: 'Browse'
-- tapOn: { text: 'On My iPhone', optional: true }
-- extendedWaitUntil: { visible: 'Seal Maker.*', timeout: 30000 }
-- tapOn: 'Seal Maker.*'
-- extendedWaitUntil: { visible: 'kaveri-mills-llp.*', timeout: 30000 }
+# Files itself sometimes opens on an empty page; then it is opened again.
+- retry:
+    maxRetries: 2
+    commands:
+      - launchApp: { appId: com.apple.DocumentsApp }
+      - extendedWaitUntil: { visible: 'Browse', timeout: 60000 }
+      - tapOn: 'Browse'
+      - tapOn: { text: 'On My iPhone', optional: true }
+      - extendedWaitUntil: { visible: 'Seal Maker.*', timeout: 30000 }
+      - tapOn: 'Seal Maker.*'
+      - extendedWaitUntil: { visible: 'kaveri-mills-llp.*', timeout: 30000 }
 - takeScreenshot: 7-files
