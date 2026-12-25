@@ -5,7 +5,7 @@ appId: com.crosscoderllp.sealmaker
 - extendedWaitUntil: { visible: 'Company seal', timeout: 120000 }
 - takeScreenshot: 0-start
 # Typed details fill the designs.
-- tapOn: 'Company or organisation'
+- tapOn: 'Company or organi[sz]ation'
 - inputText: 'Kaveri Mills LLP'
 - tapOn: { text: 'Done', optional: true }
 - tapOn: 'City or state'
